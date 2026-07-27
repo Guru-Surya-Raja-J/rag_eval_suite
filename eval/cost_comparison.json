@@ -1,0 +1,35 @@
+[
+  {
+    "Scale (Vectors)": "100,000",
+    "Data Size (GB)": "1.14 GB",
+    "LanceDB Storage (S3)": "$0.026",
+    "LanceDB Compute (Lambda)": "$0.067",
+    "LanceDB Total Cost": "$0.09",
+    "Pinecone (Always-on)": "$70.00",
+    "Qdrant Cloud (Always-on)": "$45.00",
+    "Monthly Savings ($)": "$69.91",
+    "Savings (%)": "99.87%"
+  },
+  {
+    "Scale (Vectors)": "1,000,000",
+    "Data Size (GB)": "11.44 GB",
+    "LanceDB Storage (S3)": "$0.263",
+    "LanceDB Compute (Lambda)": "$0.067",
+    "LanceDB Total Cost": "$0.33",
+    "Pinecone (Always-on)": "$140.00",
+    "Qdrant Cloud (Always-on)": "$90.00",
+    "Monthly Savings ($)": "$139.67",
+    "Savings (%)": "99.76%"
+  },
+  {
+    "Scale (Vectors)": "10,000,000",
+    "Data Size (GB)": "114.44 GB",
+    "LanceDB Storage (S3)": "$2.632",
+    "LanceDB Compute (Lambda)": "$0.067",
+    "LanceDB Total Cost": "$2.70",
+    "Pinecone (Always-on)": "$840.00",
+    "Qdrant Cloud (Always-on)": "$720.00",
+    "Monthly Savings ($)": "$837.30",
+    "Savings (%)": "99.68%"
+  }
+]

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecOps Cloud Platform v4.2 - Vector DB Comparison & Setup Guide</title>
+</head>
+<body>
+    <h1>Vector DB Comparison & Setup Guide</h1>
+    
+    <h2>Vector Database Comparison</h2>
+    <p>We compare three local and embedded vector database technologies: LanceDB, Qdrant (Embedded), and FAISS.</p>
+    <ul>
+        <li><strong>LanceDB</strong>: Serverless, file-based, disk-backed, zero memory overhead.</li>
+        <li><strong>Qdrant (Embedded)</strong>: In-process, supports full vector indexing, features minor threading overhead.</li>
+        <li><strong>FAISS</strong>: Purely in-memory vector indexing library, extremely fast read access.</li>
+    </ul>
+
+    <h2>Prerequisites</h2>
+    <p>Before installing the platform, ensure that Docker Engine version 24.0 or higher and docker-compose v2.20 or higher are installed on the host system.</p>
+    
+    <h2>Step 1: Configure Environment Variables</h2>
+    <p>Create a <code>.env</code> file in the deployment root directory with the following variables:</p>
+    <ul>
+        <li><code>SECOPS_PORT</code>: The internal port the service runs on. Default is <code>8443</code>.</li>
+        <li><code>SECOPS_DB_URL</code>: Database connection string. Default is <code>postgresql://postgres:secret@db.internal:5432/secops</code>.</li>
+        <li><code>JWT_SECRET</code>: Cryptographic key used to sign tokens. Must be a minimum of 256 bits.</li>
+        <li><code>EGRESS_PROXY_URL</code>: Egress proxy address. Default is <code>http://egress-proxy.secops.internal:3128</code>.</li>
+    </ul>
+    
+    <h2>Step 2: Startup Commands</h2>
+    <p>To pull images and launch the containers in detached mode, run the following command in the terminal:</p>
+    <pre>docker-compose -f docker-compose.yml up -d</pre>
+    
+    <h2>Step 3: Verification</h2>
+    <p>Check the server status by calling the health check endpoint:</p>
+    <pre>curl -k https://localhost:8443/healthz</pre>
+    <p>The response should return a HTTP 200 OK status with the payload <code>{"status": "healthy", "version": "4.2.0"}</code>.</p>
+</body>
+</html>

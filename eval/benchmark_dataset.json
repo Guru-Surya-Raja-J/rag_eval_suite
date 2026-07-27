@@ -1,0 +1,125 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the token expiration duration for access tokens and refresh tokens in SecOps Platform?",
+    "gold_answer": "Access tokens are valid for 15 minutes and refresh tokens are valid for 7 days.",
+    "source_files": [
+      "architecture.md"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q2",
+    "question": "Which database tables exist in the primary datastore of the SecOps Platform?",
+    "gold_answer": "The database contains three tables: users, audit_logs, and policies.",
+    "source_files": [
+      "architecture.md"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q3",
+    "question": "What is the outbound egress proxy address and what is its purpose?",
+    "gold_answer": "The egress proxy address is egress-proxy.secops.internal. It blocks unapproved domains and logs outgoing payloads.",
+    "source_files": [
+      "architecture.md"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q4",
+    "question": "What are the prerequisite versions for Docker Engine and docker-compose?",
+    "gold_answer": "Docker Engine version 24.0 or higher and docker-compose v2.20 or higher are required.",
+    "source_files": [
+      "vector_db_comparison.html"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q5",
+    "question": "What is the default value for the SECOPS_PORT environment variable?",
+    "gold_answer": "The default value for SECOPS_PORT is 8443.",
+    "source_files": [
+      "vector_db_comparison.html"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q6",
+    "question": "What curl command should be used to verify the server status after startup?",
+    "gold_answer": "curl -k https://localhost:8443/healthz",
+    "source_files": [
+      "vector_db_comparison.html"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q7",
+    "question": "Which environment variables in the setup guide relate to the tokens and security parameters mentioned in the system architecture?",
+    "gold_answer": "The environment variable JWT_SECRET relates to token security, as access tokens and refresh tokens are mentioned in the architecture. Also, EGRESS_PROXY_URL relates to egress proxy filtering, and SECOPS_DB_URL relates to the PostgreSQL database table schemas.",
+    "source_files": [
+      "architecture.md",
+      "vector_db_comparison.html"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q8",
+    "question": "Does the system log egress proxy payloads, and where is the egress proxy endpoint configured during setup?",
+    "gold_answer": "Yes, the egress proxy logs outgoing payloads. The endpoint is configured via the EGRESS_PROXY_URL variable in the .env file (default is http://egress-proxy.secops.internal:3128).",
+    "source_files": [
+      "architecture.md",
+      "vector_db_comparison.html"
+    ],
+    "expected_relevance": true
+  },
+  {
+    "id": "q9",
+    "question": "What is the capital of France?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  },
+  {
+    "id": "q10",
+    "question": "How do you deploy the SecOps agent on AWS ECS using CloudFormation?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  },
+  {
+    "id": "q11",
+    "question": "Out-of-scope query dummy 11?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  },
+  {
+    "id": "q12",
+    "question": "Out-of-scope query dummy 12?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  },
+  {
+    "id": "q13",
+    "question": "Out-of-scope query dummy 13?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  },
+  {
+    "id": "q14",
+    "question": "Out-of-scope query dummy 14?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  },
+  {
+    "id": "q15",
+    "question": "Out-of-scope query dummy 15?",
+    "gold_answer": "I do not have enough relevant context to answer.",
+    "source_files": [],
+    "expected_relevance": false
+  }
+]

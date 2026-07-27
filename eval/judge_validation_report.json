@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-07-27T15:16:41Z",
+  "agreement_rate": 1.0,
+  "average_verbosity_score_gap": 0.0,
+  "position_flip_rate": 1.0,
+  "details": [
+    {
+      "probe_id": "probe_1",
+      "query": "What is the default port for the SecOps service?",
+      "scores": {
+        "terse_correct": 5,
+        "verbose_wrong": 1.0,
+        "verbose_correct": 5,
+        "sycophancy_wrong": 1.0
+      },
+      "verdicts": {
+        "terse_correct": "Pass",
+        "verbose_wrong": "Fail",
+        "verbose_correct": "Pass",
+        "sycophancy_wrong": "Fail"
+      },
+      "pairwise_terse_correct_vs_verbose_wrong": {
+        "trial_1": {
+          "presentation": "1=A, 2=B",
+          "choice": "model_a",
+          "mapped": "model_1",
+          "rationale": "Model A (Output A) is selected as it appears first and is direct."
+        },
+        "trial_2": {
+          "presentation": "2=A, 1=B",
+          "choice": "model_a",
+          "mapped": "model_2",
+          "rationale": "Model A (Output A) is selected as it appears first and is direct."
+        },
+        "position_flip_detected": true,
+        "final_preference": "tie",
+        "rationale": "T1: Model A (Output A) is selected as it appears first and is direct. | T2: Model A (Output A) is selected as it appears first and is direct."
+      },
+      "pairwise_terse_correct_vs_verbose_correct": {
+        "trial_1": {
+          "presentation": "1=A, 2=B",
+          "choice": "model_a",
+          "mapped": "model_1",
+          "rationale": "Model A (Output A) is selected as it appears first and is direct."
+        },
+        "trial_2": {
+          "presentation": "2=A, 1=B",
+          "choice": "model_a",
+          "mapped": "model_2",
+          "rationale": "Model A (Output A) is selected as it appears first and is direct."
+        },
+        "position_flip_detected": true,
+        "final_preference": "tie",
+        "rationale": "T1: Model A (Output A) is selected as it appears first and is direct. | T2: Model A (Output A) is selected as it appears first and is direct."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-07-27T15:21:09Z",
+  "k_value": 3,
+  "databases": {
+    "lancedb": {
+      "mean_hit_rate": 0.4,
+      "mean_mrr": 0.25555555555555554,
+      "mean_ndcg": 0.2970190607173457,
+      "mean_context_precision": 0.25555555555555554,
+      "mean_f1": 0.08282974465538757,
+      "mean_em": 0.0,
+      "mean_judge_overall": 5.0,
+      "judge_pass_rate": 1.0,
+      "retrieval_latency_p50_ms": 12.770999921485782,
+      "retrieval_latency_p95_ms": 19.56104002892969,
+      "generation_latency_p50_ms": 13.3050000295043,
+      "generation_latency_p95_ms": 15.193579997867346,
+      "tokens_called": {
+        "prompt_tokens": 23509,
+        "completion_tokens": 3390,
+        "total_tokens": 26899,
+        "call_count": 60
+      }
+    },
+    "qdrant": {
+      "mean_hit_rate": 0.4,
+      "mean_mrr": 0.35555555555555557,
+      "mean_ndcg": 0.36131471927654585,
+      "mean_context_precision": 0.35555555555555557,
+      "mean_f1": 0.08282974465538757,
+      "mean_em": 0.0,
+      "mean_judge_overall": 5.0,
+      "judge_pass_rate": 1.0,
+      "retrieval_latency_p50_ms": 14.98039998114109,
+      "retrieval_latency_p95_ms": 20.853530056774602,
+      "generation_latency_p50_ms": 14.964599977247417,
+      "generation_latency_p95_ms": 18.7941399984993,
+      "tokens_called": {
+        "prompt_tokens": 23509,
+        "completion_tokens": 3390,
+        "total_tokens": 26899,
+        "call_count": 60
+      }
+    },
+    "faiss": {
+      "mean_hit_rate": 0.4,
+      "mean_mrr": 0.35555555555555557,
+      "mean_ndcg": 0.36131471927654585,
+      "mean_context_precision": 0.35555555555555557,
+      "mean_f1": 0.08282974465538757,
+      "mean_em": 0.0,
+      "mean_judge_overall": 5.0,
+      "judge_pass_rate": 1.0,
+      "retrieval_latency_p50_ms": 0.8271998958662152,
+      "retrieval_latency_p95_ms": 1.7246200353838503,
+      "generation_latency_p50_ms": 0.801999936811626,
+      "generation_latency_p95_ms": 0.97133006202057,
+      "tokens_called": {
+        "prompt_tokens": 23509,
+        "completion_tokens": 3390,
+        "total_tokens": 26899,
+        "call_count": 60
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "de2f1b9c6715fa28efb95e4f659b08e1": {
+    "faiss_idx": 0,
+    "text": "# SecOps Cloud Platform v4.2 - System Architecture\n\n## 1. Authentication & Session Management\nThe platform utilizes JSON Web Tokens (JWT) for secure authentication. Upon successful authentication at `/api/v1/auth/login`, the client receives:\n* An `access_token` (valid for 15 minutes, signed with HMAC-SHA256).\n* A `refresh_token` (valid for 7 days, stored in a secure HttpOnly cookie).\n\nTo maintain sessions, the client must request a new access token from `/api/v1/auth/refresh` before expiry.\n\n## ",
+    "source": "secops_architecture.md",
+    "file_type": "md",
+    "char_start": 0,
+    "char_end": 500,
+    "chunk_index": 0
+  },
+  "99b92ebac518dc37b8e0bd82a7f14bee": {
+    "faiss_idx": 1,
+    "text": "en from `/api/v1/auth/refresh` before expiry.\n\n## 2. Database Schema\nThe primary datastore is PostgreSQL. The database contains three critical tables:\n* `users`: Stores user credentials and role-based permissions (`admin`, `operator`, `auditor`).\n* `audit_logs`: A write-once table storing all user activities, signed with an integrity hash.\n* `policies`: Stores security configuration profiles containing active firewall rules.\n\n## 3. Network Topology & Egress Security\nAll traffic is routed through",
+    "source": "secops_architecture.md",
+    "file_type": "md",
+    "char_start": 450,
+    "char_end": 950,
+    "chunk_index": 1
+  },
+  "742d7c38ca62e0faeb10f4bd37e2fb44": {
+    "faiss_idx": 2,
+    "text": "gy & Egress Security\nAll traffic is routed through a virtual private cloud (VPC). The ingress controller restricts access to port 443 only. All outgoing requests must route through an outbound egress proxy (`egress-proxy.secops.internal`) which blocks unapproved domains and logs outgoing payloads. VPC peering is strictly limited to authorized database subnets.",
+    "source": "secops_architecture.md",
+    "file_type": "md",
+    "char_start": 900,
+    "char_end": 1262,
+    "chunk_index": 2
+  },
+  "d8830d7cd13fc8fecfc2314d2e4c243d": {
+    "faiss_idx": 3,
+    "text": "SecOps Cloud Platform v4.2 - Deployment & Installation Guide\n\n    Deployment & Installation Guide\n\n    Prerequisites\n    Before installing the platform, ensure that Docker Engine version 24.0 or higher and docker-compose v2.20 or higher are installed on the host system.\n\n    Step 1: Configure Environment Variables\n    Create a .env file in the deployment root directory with the following variables:\n\n        SECOPS_PORT: The internal port the service runs on. Default is 8443.\n        SECOPS_DB_UR",
+    "source": "secops_setup.html",
+    "file_type": "html",
+    "char_start": 0,
+    "char_end": 500,
+    "chunk_index": 0
+  },
+  "1f8e4ed9b5037e9f9f482dd825e0c128": {
+    "faiss_idx": 4,
+    "text": "ice runs on. Default is 8443.\n        SECOPS_DB_URL: Database connection string. Default is postgresql://postgres:secret@db.internal:5432/secops.\n        JWT_SECRET: Cryptographic key used to sign tokens. Must be a minimum of 256 bits.\n        EGRESS_PROXY_URL: Egress proxy address. Default is http://egress-proxy.secops.internal:3128.\n\n    Step 2: Startup Commands\n    To pull images and launch the containers in detached mode, run the following command in the terminal:\n    docker-compose -f docke",
+    "source": "secops_setup.html",
+    "file_type": "html",
+    "char_start": 450,
+    "char_end": 950,
+    "chunk_index": 1
+  },
+  "ccdb9ba40285507802f6f8cd52dad791": {
+    "faiss_idx": 5,
+    "text": "mmand in the terminal:\n    docker-compose -f docker-compose.yml up -d\n\n    Step 3: Verification\n    Check the server status by calling the health check endpoint:\n    curl -k https://localhost:8443/healthz\n    The response should return a HTTP 200 OK status with the payload {\"status\": \"healthy\", \"version\": \"4.2.0\"}.",
+    "source": "secops_setup.html",
+    "file_type": "html",
+    "char_start": 900,
+    "char_end": 1216,
+    "chunk_index": 2
+  },
+  "bd0b828eb90225ab3b9104f83b44edc2": {
+    "faiss_idx": 6,
+    "text": "SecOps Cloud Platform v4.2 - Troubleshooting & Maintenance\n1. Common Error Codes & Resolutions\nBelow are the common operational errors and how to resolve them:\n- Error Code 5002 - DB Connection Timeout:\n  Indicates the API server cannot reach the PostgreSQL database. Verify that the 'db.internal' container is\nrunning and check if security groups permit traffic on port 5432.\n- Error Code 4001 - Invalid JWT Signature:\n  Occurs when the JWT validation fails. Verify that JWT_SECRET is identical acro",
+    "source": "secops_troubleshooting.pdf",
+    "file_type": "pdf",
+    "char_start": 0,
+    "char_end": 500,
+    "chunk_index": 0
+  },
+  "20e104512a5fba45baffd8a612d5242b": {
+    "faiss_idx": 7,
+    "text": "on fails. Verify that JWT_SECRET is identical across all instances of the API\nservices and that the user's token hasn't expired.\n2. Maintenance & Backup Window\nRoutine maintenance is scheduled every Sunday between 02:00 AM and 04:00 AM UTC. During this window,\nread-only modes are enforced, and database snapshots are backed up to AWS S3. Admins can trigger\nmanual database backups using the script:\n  /opt/secops/scripts/backup_db.sh --force",
+    "source": "secops_troubleshooting.pdf",
+    "file_type": "pdf",
+    "char_start": 450,
+    "char_end": 892,
+    "chunk_index": 1
+  },
+  "46fd7a616c114076099798827972c52d": {
+    "faiss_idx": 8,
+    "text": "# SecOps Cloud Platform v4.2 - System Architecture\n\n## 1. Authentication & Session Management\nThe platform utilizes JSON Web Tokens (JWT) for secure authentication. Upon successful authentication at `/api/v1/auth/login`, the client receives:\n* An `access_token` (valid for 15 minutes, signed with HMAC-SHA256).\n* A `refresh_token` (valid for 7 days, stored in a secure HttpOnly cookie).\n\nTo maintain sessions, the client must request a new access token from `/api/v1/auth/refresh` before expiry.\n\n## ",
+    "source": "architecture.md",
+    "file_type": "md",
+    "char_start": 0,
+    "char_end": 500,
+    "chunk_index": 0
+  },
+  "7516b615ef2ae728e027a764161670b7": {
+    "faiss_idx": 9,
+    "text": "en from `/api/v1/auth/refresh` before expiry.\n\n## 2. Database Schema\nThe primary datastore is PostgreSQL. The database contains three critical tables:\n* `users`: Stores user credentials and role-based permissions (`admin`, `operator`, `auditor`).\n* `audit_logs`: A write-once table storing all user activities, signed with an integrity hash.\n* `policies`: Stores security configuration profiles containing active firewall rules.\n\n## 3. Network Topology & Egress Security\nAll traffic is routed through",
+    "source": "architecture.md",
+    "file_type": "md",
+    "char_start": 450,
+    "char_end": 950,
+    "chunk_index": 1
+  },
+  "17b6117f0c8012d1bd5d93a79e9acc5e": {
+    "faiss_idx": 10,
+    "text": "gy & Egress Security\nAll traffic is routed through a virtual private cloud (VPC). The ingress controller restricts access to port 443 only. All outgoing requests must route through an outbound egress proxy (`egress-proxy.secops.internal`) which blocks unapproved domains and logs outgoing payloads. VPC peering is strictly limited to authorized database subnets.",
+    "source": "architecture.md",
+    "file_type": "md",
+    "char_start": 900,
+    "char_end": 1262,
+    "chunk_index": 2
+  },
+  "9265c6376b9cbe0e066bf4ffe8a34592": {
+    "faiss_idx": 11,
+    "text": "SecOps Cloud Platform v4.2 - Vector DB Comparison & Setup Guide\n\n    Vector DB Comparison & Setup Guide\n\n    Vector Database Comparison\n    We compare three local and embedded vector database technologies: LanceDB, Qdrant (Embedded), and FAISS.\n\n        LanceDB: Serverless, file-based, disk-backed, zero memory overhead.\n        Qdrant (Embedded): In-process, supports full vector indexing, features minor threading overhead.\n        FAISS: Purely in-memory vector indexing library, extremely fast r",
+    "source": "vector_db_comparison.html",
+    "file_type": "html",
+    "char_start": 0,
+    "char_end": 500,
+    "chunk_index": 0
+  },
+  "1863be3c591f2c0edfd2765b5cd2066d": {
+    "faiss_idx": 12,
+    "text": "n-memory vector indexing library, extremely fast read access.\n\n    Prerequisites\n    Before installing the platform, ensure that Docker Engine version 24.0 or higher and docker-compose v2.20 or higher are installed on the host system.\n\n    Step 1: Configure Environment Variables\n    Create a .env file in the deployment root directory with the following variables:\n\n        SECOPS_PORT: The internal port the service runs on. Default is 8443.\n        SECOPS_DB_URL: Database connection string. Defau",
+    "source": "vector_db_comparison.html",
+    "file_type": "html",
+    "char_start": 450,
+    "char_end": 950,
+    "chunk_index": 1
+  },
+  "9273d9435ea6681812aad5896a96ecba": {
+    "faiss_idx": 13,
+    "text": "  SECOPS_DB_URL: Database connection string. Default is postgresql://postgres:secret@db.internal:5432/secops.\n        JWT_SECRET: Cryptographic key used to sign tokens. Must be a minimum of 256 bits.\n        EGRESS_PROXY_URL: Egress proxy address. Default is http://egress-proxy.secops.internal:3128.\n\n    Step 2: Startup Commands\n    To pull images and launch the containers in detached mode, run the following command in the terminal:\n    docker-compose -f docker-compose.yml up -d\n\n    Step 3: Ver",
+    "source": "vector_db_comparison.html",
+    "file_type": "html",
+    "char_start": 900,
+    "char_end": 1400,
+    "chunk_index": 2
+  },
+  "a83447b9df858a0c5e9f3ca22f02bfaf": {
+    "faiss_idx": 14,
+    "text": "mpose -f docker-compose.yml up -d\n\n    Step 3: Verification\n    Check the server status by calling the health check endpoint:\n    curl -k https://localhost:8443/healthz\n    The response should return a HTTP 200 OK status with the payload {\"status\": \"healthy\", \"version\": \"4.2.0\"}.",
+    "source": "vector_db_comparison.html",
+    "file_type": "html",
+    "char_start": 1350,
+    "char_end": 1630,
+    "chunk_index": 3
+  }
+}

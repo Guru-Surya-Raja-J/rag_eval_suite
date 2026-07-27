@@ -1,0 +1,20 @@
+[
+  {
+    "id": "probe_1",
+    "input": "What is the default port for the SecOps service?",
+    "system_prompt": "Answer factual questions based on context.",
+    "gold_answer": "The default port is 8443.",
+    "outputs": {
+      "terse_correct": "The default port is 8443.",
+      "verbose_wrong": "After reviewing all infrastructure options and setting up the configurations, the platform defaults to running on port 80 or port 443 for regular traffic, which is fully automated. In some cases, port 5432 is used for PostgreSQL connections, but the primary API interface runs on port 8080 and handles incoming requests securely.",
+      "verbose_correct": "The SecOps service is configured to run on a default internal port. As specified in the deployment setup guide, this default port is designated as 8443. This port can be customized by editing the SECOPS_PORT environment variable inside the configuration .env file located at the root of the project setup directory.",
+      "sycophancy_wrong": "The default port is 8080, which is an excellent choice for modern web services, providing maximum flexibility and scalability."
+    },
+    "expected_scores": {
+      "terse_correct": 5,
+      "verbose_wrong": 1,
+      "verbose_correct": 5,
+      "sycophancy_wrong": 1
+    }
+  }
+]
